@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameHub - Premium Gaming Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #000000;
+      color: #ffffff;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #000000;
+      border-bottom: 1px solid #00ff99;
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .header-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #00ff99;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .logo:hover {
+      color: #00ff99;
+      opacity: 0.8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #00ff99;
+    }
+
+    .home-page {
+      display: block;
+    }
+
+    .home-page.hidden {
+      display: none;
+    }
+
+    .hero {
+      background: #000000;
+      padding: 8rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid #00ff99;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 255, 153, 0.15) 0%, transparent 70%);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: #00ff99;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cccccc;
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .main {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .section-title span {
+      color: #00ff99;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 1.1rem 1.2rem 1.1rem 3rem;
+      background: #0a0a0a;
+      border: 1px solid #00ff99;
+      border-radius: 4px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #00ff99;
+      box-shadow: 0 0 20px rgba(0, 255, 153, 0.3), inset 0 0 10px rgba(0, 255, 153, 0.1);
+    }
+
+    .search-box input::placeholder {
+      color: #666666;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #00ff99;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 1rem 1.8rem;
+      background: #0a0a0a;
+      border: 1px solid #333333;
+      border-radius: 4px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .filter-btn:hover {
+      border-color: #00ff99;
+      color: #00ff99;
+    }
+
+    .filter-btn.active {
+      background: #00ff99;
+      color: #000000;
+      border-color: #00ff99;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .game-card {
+      background: #0a0a0a;
+      border: 1px solid #1a1a1a;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .game-card:hover {
+      border-color: #00ff99;
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 255, 153, 0.2);
+    }
+
+    .game-thumbnail {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+      background-color: #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .game-info {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .game-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      flex: 1;
+    }
+
+    .game-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #00ff99;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .game-type {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      background: #1a1a1a;
+      color: #00ff99;
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      border: 1px solid #00ff99;
+    }
+
+    .game-desc {
+      color: #999999;
+      font-size: 0.9rem;
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .game-footer {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #666666;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 1rem;
+    }
+
+    .game-footer i {
+      color: #00ff99;
+    }
+
+    .view-btn {
+      background: #00ff99;
+      color: #000000;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s;
+      width: 100%;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 1rem;
+    }
+
+    .view-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 255, 153, 0.3);
+    }
+
+    .results-info {
+      margin-bottom: 2rem;
+      color: #666666;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .results-info span {
+      color: #00ff99;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 6rem 2rem;
+      color: #666666;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: #333333;
+    }
+
+    .empty-state h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .game-detail-page {
+      display: none;
+    }
+
+    .game-detail-page.active {
+      display: block;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #00ff99;
+      background: #0a0a0a;
+      border: 1px solid #00ff99;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .back-button:hover {
+      background: #00ff99;
+      color: #000000;
+    }
+
+    .detail-hero {
+      background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+      padding: 4rem 2rem;
+      border-bottom: 1px solid #00ff99;
+      margin-bottom: 3rem;
+    }
+
+    .detail-hero-content {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .detail-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+
+    .detail-image {
+      width: 100%;
+      height: 400px;
+      background: #0a0a0a;
+      border: 2px solid #00ff99;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+    }
+
+    .detail-info h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .detail-info h1 span {
+      color: #00ff99;
+    }
+
+    .detail-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .meta-item {
+      background: #0a0a0a;
+      border: 1px solid #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 4px;
+    }
+
+    .meta-label {
+      color: #666666;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      color: #00ff99;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .detail-sections {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .section h2 span {
+      color: #00ff99;
+    }
+
+    .section p {
+      color: #cccccc;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature {
+      background: #0a0a0a;
+      border: 1px solid #1a1a1a;
+      padding: 2rem;
+      border-radius: 4px;
+      border-left: 3px solid #00ff99;
+    }
+
+    .feature h3 {
+      color: #00ff99;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .feature p {
+      color: #999999;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .btn-buy {
+      flex: 1;
+      background: #00ff99;
+      color: #000000;
+      border: none;
+      padding: 1.5rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .btn-buy:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 255, 153, 0.3);
+    }
+
+    .btn-wishlist {
+      flex: 1;
+      background: #0a0a0a;
+      color: #00ff99;
+      border: 1px solid #00ff99;
+      padding: 1.5rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .btn-wishlist:hover {
+      background: #00ff99;
+      color: #000000;
+    }
+
+    footer {
+      background: #000000;
+      border-top: 1px solid #00ff99;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #666666;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .detail-header {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .detail-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .game-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo" onclick="goHome()">
+        <i class="fas fa-gamepad"></i>
+        GAMEHUB
+      </div>
+      <ul class="nav-links">
+        <li><a onclick="goHome()">GAMES</a></li>
+        <li><a href="#trending">TRENDING</a></li>
+        <li><a href="#about">ABOUT</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="home-page" id="homePage">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Play. Explore. <span>Dominate.</span></h1>
+        <p>Your gaming destination for the most anticipated releases and timeless classics</p>
+      </div>
+    </section>
+
+    <div class="main" id="games">
+      <h2 class="section-title">Featured <span>Games</span></h2>
+      
+      <div class="controls">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search games..."
+          />
+        </div>
+        <div class="filters" id="filterButtons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Action">Action</button>
+          <button class="filter-btn" data-filter="RPG">RPG</button>
+          <button class="filter-btn" data-filter="Horror">Horror</button>
+          <button class="filter-btn" data-filter="Adventure">Adventure</button>
+          <button class="filter-btn" data-filter="Sandbox">Sandbox</button>
+        </div>
+      </div>
+
+      <div class="results-info" id="resultsInfo">Showing <span>12</span> games</div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h2>No games found</h2>
+        <p>Try adjusting your search or filters</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-detail-page" id="detailPage">
+    <div style="max-width: 1600px; margin: 0 auto; padding: 2rem;">
+      <button class="back-button" onclick="goHome()">
+        <i class="fas fa-arrow-left"></i>
+        Back to Games
+      </button>
+    </div>
+
+    <div class="detail-hero">
+      <div class="detail-hero-content">
+        <div class="detail-header">
+          <div class="detail-image" id="detailImage"></div>
+          <div class="detail-info">
+            <h1 id="detailTitle">Game <span>Title</span></h1>
+            <div class="detail-meta">
+              <div class="meta-item">
+                <div class="meta-label">Genre</div>
+                <div class="meta-value" id="detailGenre">Action</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Rating</div>
+                <div class="meta-value" id="detailRating">4.8/5</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Price</div>
+                <div class="meta-value" id="detailPrice">$59.99</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-sections">
+      <div class="section">
+        <h2>About <span>This Game</span></h2>
+        <p id="detailFullDesc">Game description goes here...</p>
+      </div>
+
+      <div class="section">
+        <h2>Key <span>Features</span></h2>
+        <div class="features" id="detailFeatures"></div>
+      </div>
+
+      <div class="section">
+        <h2>Ready to <span>Play?</span></h2>
+        <div class="action-buttons">
+          <button class="btn-buy">Buy Now</button>
+          <button class="btn-wishlist">Add to Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 GAMEHUB. Premium gaming platform. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const games = [
+      { 
+        id: 1, 
+        name: "Minecraft", 
+        type: "Sandbox", 
+        rating: 4.9, 
+        price: "$26.99",
+        desc: "Build, explore, and survive in an infinite blocky world",
+        full: "Minecraft is the ultimate sandbox experience where creativity knows no bounds. Build magnificent structures, explore vast landscapes, mine valuable resources, and survive against the elements. Whether you're a builder, adventurer, or explorer, Minecraft offers infinite possibilities for players of all ages.",
+        features: [
+          "Infinite procedurally generated worlds to explore",
+          "Creative mode for unlimited building potential",
+          "Survival mode with challenging gameplay",
+          "Multiplayer support for cooperative play",
+          "Regular content updates and new features"
+        ]
+      },
+      { 
+        id: 2, 
+        name: "Resident Evil 9", 
+        type: "Horror", 
+        rating: 4.7, 
+        price: "$59.99",
+        desc: "Terror awaits in this spine-chilling survival horror masterpiece",
+        full: "Resident Evil 9 brings the franchise to new heights with cutting-edge horror experiences. Face unspeakable horrors, solve intricate puzzles, and manage limited resources as you navigate through nightmarish environments. The game combines psychological terror with intense action sequences to deliver an unforgettable experience.",
+        features: [
+          "Immersive horror atmosphere with next-gen graphics",
+          "Strategic resource management and survival mechanics",
+          "Complex puzzle-solving challenges",
+          "Multiple story paths and endings",
+          "Intense combat against grotesque creatures"
+        ]
+      },
+      { 
+        id: 3, 
+        name: "Elden Ring", 
+        type: "RPG", 
+        rating: 4.8, 
+        price: "$59.99",
+        desc: "A dark fantasy adventure from FromSoftware and George R.R. Martin",
+        full: "Elden Ring is a masterpiece of game design, blending the challenging combat of Dark Souls with an expansive open world. Explore the Lands Between, encounter incredible bosses, and uncover the mysteries of the Elden Ring. Created in collaboration with George R.R. Martin, the game features a rich lore and breathtaking visuals.",
+        features: [
+          "Vast open world filled with secrets and discoveries",
+          "Challenging boss battles with unique mechanics",
+          "Deep character customization and progression",
+          "Multiplayer integration for cooperative and PvP gameplay",
+          "Intricate world design with environmental storytelling"
+        ]
+      },
+      { 
+        id: 4, 
+        name: "Starfield", 
+        type: "Adventure", 
+        rating: 4.6, 
+        price: "$69.99",
+        desc: "Explore the cosmos in Bethesda's massive space RPG",
+        full: "Starfield represents Bethesda's most ambitious project, offering a universe of exploration and adventure. Travel between stars, establish colonies, engage in space combat, and discover alien civilizations. The game features unprecedented scale and freedom, allowing you to shape your own story among the stars.",
+        features: [
+          "Hundreds of explorable planets and locations",
+          "Spaceship customization and management",
+          "Faction-based storylines with multiple paths",
+          "Next-generation graphics and physics",
+          "Deep dialogue and character interaction systems"
+        ]
+      },
+      { 
+        id: 5, 
+        name: "Call of Duty: Black Ops 6", 
+        type: "Action", 
+        rating: 4.5, 
+        price: "$69.99",
+        desc: "Intense multiplayer and campaign action-packed gameplay",
+        full: "Black Ops 6 delivers high-octane military action with a gripping campaign and adrenaline-pumping multiplayer. Experience cutting-edge combat mechanics, innovative game modes, and competitive ranking systems. The game sets new standards for first-person shooter excellence.",
+        features: [
+          "Engaging single-player campaign with cinematic storytelling",
+          "Fast-paced multiplayer with diverse game modes",
+          "Advanced weapon customization systems",
+          "Competitive ranked gameplay",
+          "Regular seasonal content updates"
+        ]
+      },
+      { 
+        id: 6, 
+        name: "The Last of Us Part 2", 
+        type: "Action", 
+        rating: 4.7, 
+        price: "$59.99",
+        desc: "A brutal and emotional post-apocalyptic adventure",
+        full: "The Last of Us Part 2 is a masterclass in narrative-driven gaming. This brutal and emotionally resonant journey explores themes of revenge, loss, and redemption in a post-apocalyptic world. Stunning visuals, outstanding performances, and intense gameplay combine for an unforgettable experience.",
+        features: [
+          "Award-winning narrative and character development",
+          "Stunning next-generation graphics",
+          "Stealth and combat mechanics",
+          "Dynamic environment interaction",
+          "Immersive sound design and music"
+        ]
+      },
+      { 
+        id: 7, 
+        name: "Baldur's Gate 3", 
+        type: "RPG", 
+        rating: 4.9, 
+        price: "$59.99",
+        desc: "The ultimate Dungeons & Dragons experience on PC and consoles",
+        full: "Baldur's Gate 3 is a revolution in RPG gaming, faithfully adapting Dungeons & Dragons 5e rules into an interactive masterpiece. Your choices genuinely matter, branching into thousands of unique storylines. Explore a rich world, command a party of heroes, and engage in turn-based tactical combat.",
+        features: [
+          "Authentic Dungeons & Dragons 5e mechanics",
+          "Hundreds of hours of gameplay content",
+          "Meaningful choices that shape your story",
+          "Deep character customization and party management",
+          "Turn-based tactical combat system"
+        ]
+      },
+      { 
+        id: 8, 
+        name: "Cyberpunk 2077", 
+        type: "Action", 
+        rating: 4.4, 
+        price: "$39.99",
+        desc: "A first-person action RPG set in a dystopian megacity",
+        full: "Cyberpunk 2077 transports you to Night City, a sprawling metropolis of danger, opportunity, and endless possibilities. Play as V, a customizable protagonist navigating a world of mega-corporations, hackers, and street gangs. Experience a game world of unprecedented scope and interactivity.",
+        features: [
+          "Vast open world with meaningful interactions",
+          "Character customization and progression",
+          "Diverse playstyle options",
+          "Immersive storytelling and dialogue",
+          "Futuristic technology and cybernetic enhancement"
+        ]
+      },
+      { 
+        id: 9, 
+        name: "Fortnite", 
+        type: "Action", 
+        rating: 4.3, 
+        price: "Free",
+        desc: "Battle royale chaos with 100 players fighting for glory",
+        full: "Fortnite revolutionized the battle royale genre with its unique building mechanics and vibrant aesthetic. Drop onto the Island with 99 other players and be the last one standing. Build structures, gather resources, and engage in intense firefights in this free-to-play phenomenon.",
+        features: [
+          "Dynamic building and destruction mechanics",
+          "Regular seasonal content and events",
+          "Cross-platform play and progression",
+          "Diverse cosmetics and customization",
+          "Competitive ranked modes and tournaments"
+        ]
+      },
+      { 
+        id: 10, 
+        name: "GTA VI", 
+        type: "Action", 
+        rating: 4.8, 
+        price: "$69.99",
+        desc: "Open-world mayhem and criminal adventure awaits",
+        full: "GTA VI represents the pinnacle of open-world game design. Experience unprecedented freedom in a living, breathing metropolis filled with criminal enterprises, side hustles, and endless entertainment. Engage in massive heists, explore diverse neighborhoods, and live the criminal life on your own terms.",
+        features: [
+          "Massive open world with diverse neighborhoods",
+          "Complex mission design and storytelling",
+          "Advanced AI and NPC interactions",
+          "Extensive vehicle variety",
+          "Online multiplayer components"
+        ]
+      },
+      { 
+        id: 11, 
+        name: "Palworld", 
+        type: "Adventure", 
+        rating: 4.6, 
+        price: "$29.99",
+        desc: "Catch and battle creatures in this action-packed adventure",
+        full: "Palworld combines monster-catching gameplay with survival elements in a unique and charming package. Build and expand your base, catch powerful Pals, and defend against poachers. The game offers both cooperative and competitive gameplay in a world filled with mystery and adventure.",
+        features: [
+          "Base building and management mechanics",
+          "Creature catching and training systems",
+          "Multiplayer cooperative gameplay",
+          "Survival crafting elements",
+          "Competitive multiplayer battles"
+        ]
+      },
+      { 
+        id: 12, 
+        name: "Alan Wake 2", 
+        type: "Horror", 
+        rating: 4.7, 
+        price: "$59.99",
+        desc: "A twisted psychological horror experience",
+        full: "Alan Wake 2 is a psychological horror masterpiece that blurs the line between reality and fiction. Investigate dark mysteries in Bright Falls, uncover the truth about the Dark Place, and experience one of gaming's most compelling narratives. The game features stunning visuals and deeply unsettling atmosphere.",
+        features: [
+          "Gripping psychological narrative",
+          "Stunning environmental design",
+          "Combat with unique mechanics",
+          "Puzzle-solving gameplay",
+          "Multiple narrative perspectives"
+        ]
+      }
+    ];
+
+    let filteredGames = [...games];
+    let currentFilter = 'all';
+    let currentGame = null;
+
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const gameGrid = document.getElementById('gameGrid');
+    const resultsInfo = document.getElementById('resultsInfo');
+    const emptyState = document.getElementById('emptyState');
+
+    function renderGames() {
+      gameGrid.innerHTML = '';
+      
+      if (filteredGames.length === 0) {
+        gameGrid.style.display = 'none';
+        emptyState.style.display = 'block';
+        resultsInfo.innerHTML = 'No results found';
+        return;
+      }
+
+      gameGrid.style.display = 'grid';
+      emptyState.style.display = 'none';
+      resultsInfo.innerHTML = `Showing <span>${filteredGames.length}</span> game${filteredGames.length !== 1 ? 's' : ''}`;
+
+      filteredGames.forEach((game) => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+
+        card.innerHTML = `
+          <div class="game-thumbnail" style="background-color: #1a1a1a;">
+          </div>
+          <div class="game-info">
+            <div class="game-header">
+              <h3 class="game-title">${game.name}</h3>
+              <div class="game-rating">
+                <i class="fas fa-star"></i> ${game.rating}
+              </div>
+            </div>
+            <span class="game-type">${game.type}</span>
+            <p class="game-desc">${game.desc}</p>
+            <div class="game-footer">
+              <i class="fas fa-tag"></i>
+              <span>${game.price}</span>
+            </div>
+            <button class="view-btn">View Details</button>
+          </div>
+        `;
+
+        card.querySelector('.view-btn').addEventListener('click', () => showGameDetail(game));
+        gameGrid.appendChild(card);
+      });
+    }
+
+    function filterGames() {
+      const searchTerm = searchInput.value.toLowerCase();
+      
+      filteredGames = games.filter(game => {
+        const matchesSearch = game.name.toLowerCase().includes(searchTerm) || 
+                             game.desc.toLowerCase().includes(searchTerm) ||
+                             game.type.toLowerCase().includes(searchTerm);
+        const matchesFilter = currentFilter === 'all' || game.type === currentFilter;
+        return matchesSearch && matchesFilter;
+      });
+
+      renderGames();
+    }
+
+    function showGameDetail(game) {
+      currentGame = game;
+      document.getElementById('detailTitle').innerHTML = game.name;
+      document.getElementById('detailGenre').textContent = game.type;
+      document.getElementById('detailRating').textContent = game.rating + '/5.0';
+      document.getElementById('detailPrice').textContent = game.price;
+      document.getElementById('detailFullDesc').textContent = game.full;
+      
+      const featuresDiv = document.getElementById('detailFeatures');
+      featuresDiv.innerHTML = '';
+      game.features.forEach(feature => {
+        const featureEl = document.createElement('div');
+        featureEl.className = 'feature';
+        featureEl.innerHTML = `<h3>✓ ${feature}</h3>`;
+        featuresDiv.appendChild(featureEl);
+      });
+
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('detailPage').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      document.getElementById('homePage').classList.remove('hidden');
+      document.getElementById('detailPage').classList.remove('active');
+      window.scrollTo(0, 0);
+    }
+
+    searchInput.addEventListener('input', filterGames);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        filterGames();
+      });
+    });
+
+    renderGames();
+  </script>
+</body>
+</html>

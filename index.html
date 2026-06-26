@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameHub - Discover Your Next Favorite Game</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #60a5fa;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.875rem 1rem 0.875rem 2.75rem;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #60a5fa;
+      background: #0f172a;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+    }
+
+    .search-box input::placeholder {
+      color: #64748b;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.875rem 1.5rem;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .filter-btn:hover {
+      border-color: #60a5fa;
+      color: #60a5fa;
+    }
+
+    .filter-btn.active {
+      background: #60a5fa;
+      color: #0f172a;
+      border-color: #60a5fa;
+    }
+
+    .results-info {
+      margin-bottom: 1.5rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .game-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: #60a5fa;
+      box-shadow: 0 20px 40px rgba(96, 165, 250, 0.15);
+    }
+
+    .game-thumbnail {
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-thumbnail::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translate(-100%, -100%) rotate(45deg); }
+      100% { transform: translate(100%, 100%) rotate(45deg); }
+    }
+
+    .game-info {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #f1f5f9;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .game-type {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background: rgba(96, 165, 250, 0.1);
+      color: #60a5fa;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .game-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .game-desc {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+    }
+
+    .play-btn {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(96, 165, 250, 0.3);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1e293b;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #60a5fa;
+    }
+
+    .modal h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      color: #f1f5f9;
+    }
+
+    .modal-detail {
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+    }
+
+    .modal-detail strong {
+      color: #60a5fa;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #0f172a;
+      color: #60a5fa;
+      border: 1px solid #60a5fa;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: #1e293b;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #94a3b8;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    footer {
+      background: #0f172a;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 2rem;
+      text-align: center;
+      color: #64748b;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-gamepad"></i>
+        GameHub
+      </div>
+      <ul class="nav-links">
+        <li><a href="#games">Games</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Your Next Adventure</h1>
+      <p>Explore thousands of games across all genres. Find your favorite and play now.</p>
+    </div>
+  </section>
+
+  <main class="main" id="games">
+    <div class="controls">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search games, genres, ratings..."
+        />
+      </div>
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-filter="all">All Games</button>
+        <button class="filter-btn" data-filter="Action">Action</button>
+        <button class="filter-btn" data-filter="RPG">RPG</button>
+        <button class="filter-btn" data-filter="Strategy">Strategy</button>
+        <button class="filter-btn" data-filter="Puzzle">Puzzle</button>
+        <button class="filter-btn" data-filter="Adventure">Adventure</button>
+      </div>
+    </div>
+
+    <div class="results-info" id="resultsInfo">Showing 12 games</div>
+
+    <div class="game-grid" id="gameGrid"></div>
+
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <i class="fas fa-search"></i>
+      <h2>No games found</h2>
+      <p>Try adjusting your search or filters</p>
+    </div>
+  </main>
+
+  <div class="modal" id="gameModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="modalTitle">Game Title</h2>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn-primary">Play Now</button>
+        <button class="btn-secondary">Add to Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 GameHub. All rights reserved. Built for gamers, by gamers.</p>
+  </footer>
+
+  <script>
+    const games = [
+      { id: 1, name: "Shadow Quest", type: "Action", rating: 4.5, desc: "Fast-paced action adventure with stunning visuals and combat mechanics" },
+      { id: 2, name: "Kingdom Hearts", type: "RPG", rating: 4.8, desc: "Epic fantasy RPG with deep character development and immersive world" },
+      { id: 3, name: "Chess Master", type: "Strategy", rating: 4.3, desc: "Master strategy in classic chess battles against AI and players" },
+      { id: 4, name: "Pixel Puzzle", type: "Puzzle", rating: 4.6, desc: "Brain-teasing puzzles with retro aesthetics and relaxing gameplay" },
+      { id: 5, name: "Dragon's Lair", type: "Adventure", rating: 4.7, desc: "Explore mystical lands and uncover ancient secrets hidden away" },
+      { id: 6, name: "Cyber Strike", type: "Action", rating: 4.4, desc: "Futuristic combat in a cyberpunk world with high-tech weapons" },
+      { id: 7, name: "Magic Academia", type: "RPG", rating: 4.9, desc: "Learn magic and build alliances in a magical school adventure" },
+      { id: 8, name: "Tactician's War", type: "Strategy", rating: 4.5, desc: "Command armies and conquer territories in epic battles" },
+      { id: 9, name: "Bubble Pop", type: "Puzzle", rating: 4.2, desc: "Match colors and clear the board in addictive puzzle action" },
+      { id: 10, name: "Lost Temple", type: "Adventure", rating: 4.6, desc: "Navigate ancient ruins and solve intricate mysterious puzzles" },
+      { id: 11, name: "Speed Racer", type: "Action", rating: 4.3, desc: "High-speed racing through neon highways and futuristic tracks" },
+      { id: 12, name: "Mystic Realm", type: "RPG", rating: 4.7, desc: "Create your hero and embark on legendary quests and adventures" }
+    ];
+
+    let filteredGames = [...games];
+    let currentFilter = 'all';
+
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const gameGrid = document.getElementById('gameGrid');
+    const resultsInfo = document.getElementById('resultsInfo');
+    const emptyState = document.getElementById('emptyState');
+    const gameModal = document.getElementById('gameModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function renderGames() {
+      gameGrid.innerHTML = '';
+      
+      if (filteredGames.length === 0) {
+        gameGrid.style.display = 'none';
+        emptyState.style.display = 'block';
+        resultsInfo.textContent = 'No games found';
+        return;
+      }
+
+      gameGrid.style.display = 'grid';
+      emptyState.style.display = 'none';
+      resultsInfo.textContent = `Showing ${filteredGames.length} game${filteredGames.length !== 1 ? 's' : ''}`;
+
+      filteredGames.forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.innerHTML = `
+          <div class="game-thumbnail">${game.type === 'Action' ? '⚔️' : game.type === 'RPG' ? '🗡️' : game.type === 'Strategy' ? '♟️' : game.type === 'Puzzle' ? '🧩' : '🗺️'}</div>
+          <div class="game-info">
+            <h3 class="game-title">${game.name}</h3>
+            <div class="game-meta">
+              <span class="game-type">${game.type}</span>
+              <div class="game-rating">
+                <i class="fas fa-star"></i> ${game.rating}
+              </div>
+            </div>
+            <p class="game-desc">${game.desc}</p>
+            <button class="play-btn">View Details</button>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openModal(game));
+        gameGrid.appendChild(card);
+      });
+    }
+
+    function filterGames() {
+      const searchTerm = searchInput.value.toLowerCase();
+      
+      filteredGames = games.filter(game => {
+        const matchesSearch = game.name.toLowerCase().includes(searchTerm) || 
+                             game.desc.toLowerCase().includes(searchTerm) ||
+                             game.type.toLowerCase().includes(searchTerm);
+        const matchesFilter = currentFilter === 'all' || game.type === currentFilter;
+        return matchesSearch && matchesFilter;
+      });
+
+      renderGames();
+    }
+
+    function openModal(game) {
+      modalTitle.textContent = game.name;
+      modalBody.innerHTML = `
+        <div class="modal-detail"><strong>Genre:</strong> ${game.type}</div>
+        <div class="modal-detail"><strong>Rating:</strong> ⭐ ${game.rating}/5.0</div>
+        <div class="modal-detail"><strong>Description:</strong> ${game.desc}</div>
+        <div class="modal-detail"><strong>Players:</strong> Online multiplayer available</div>
+      `;
+      gameModal.classList.add('active');
+    }
+
+    searchInput.addEventListener('input', filterGames);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        filterGames();
+      });
+    });
+
+    closeBtn.addEventListener('click', () => gameModal.classList.remove('active'));
+    gameModal.addEventListener('click', (e) => {
+      if (e.target === gameModal) gameModal.classList.remove('active');
+    });
+
+    renderGames();
+  </script>
+</body>
+</html>
